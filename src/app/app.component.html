@@ -1,0 +1,30 @@
+<!-- 
+  AppComponent Template
+  
+  Root layout with:
+  - Header at the top
+  - Sidebar on the left
+  - Main content area with router outlet
+  
+  This structure persists across all pages.
+  Only the content inside router-outlet changes.
+-->
+
+<div class="flex h-screen bg-slate-50 dark:bg-slate-950">
+  <!-- Sidebar - Left navigation (hidden on mobile) -->
+  <div class="hidden md:block">
+    <app-sidebar></app-sidebar>
+  </div>
+
+  <!-- Main content area -->
+  <div class="flex flex-col flex-1 overflow-hidden">
+    <!-- Header - Top navigation -->
+    <app-header></app-header>
+
+    <!-- Page content - scrollable -->
+    <main class="flex-1 overflow-auto">
+      <!-- Router outlet - pages render here -->
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

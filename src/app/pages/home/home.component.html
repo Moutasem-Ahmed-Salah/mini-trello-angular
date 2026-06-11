@@ -1,0 +1,91 @@
+<!-- 
+  HomeComponent Template
+  
+  Home page with:
+  - Large heading
+  - Circular countdown timer
+  - Board statistics
+-->
+
+<div class="p-8">
+  <h1 class="text-3xl font-bold text-slate-900 dark:text-white mb-8">
+    Welcome back!
+  </h1>
+
+  <!-- Circular Timer Display -->
+  <div class="flex flex-col items-center justify-center py-12">
+    <!-- SVG Circular Progress -->
+    <div class="relative w-80 h-80 flex items-center justify-center">
+      <!-- Outer circle background -->
+      <svg class="absolute w-full h-full" viewBox="0 0 280 280">
+        <!-- Background circle -->
+        <circle
+          cx="140"
+          cy="140"
+          r="130"
+          fill="none"
+          stroke="#e2e8f0"
+          stroke-width="8"
+          class="dark:stroke-slate-700"
+        ></circle>
+
+        <!-- Gradient circle - represents board count -->
+        <defs>
+          <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color: #06b6d4; stop-opacity: 1" />
+            <stop offset="50%" style="stop-color: #3b82f6; stop-opacity: 1" />
+            <stop offset="100%" style="stop-color: #8b5cf6; stop-opacity: 1" />
+          </linearGradient>
+        </defs>
+        <circle
+          cx="140"
+          cy="140"
+          r="130"
+          fill="none"
+          stroke="url(#gradient)"
+          stroke-width="8"
+          stroke-dasharray="816"
+          [attr.stroke-dashoffset]="
+            816 - (boardCount / (boardCount || 1)) * 816
+          "
+          stroke-linecap="round"
+          class="transition-all duration-500"
+        ></circle>
+      </svg>
+
+      <!-- Center text -->
+      <div class="text-center relative z-10">
+        <div class="text-6xl font-bold text-blue-600 dark:text-blue-400">
+          {{ boardCount }}
+        </div>
+        <div class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+          Active Boards
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats below timer -->
+    <div class="mt-12 grid grid-cols-3 gap-8 text-center">
+      <div>
+        <div class="text-2xl font-bold text-slate-900 dark:text-white">
+          {{ (boardService.boards() | slice: 0).length }}
+        </div>
+        <div class="text-sm text-slate-600 dark:text-slate-400">
+          Total Boards
+        </div>
+      </div>
+      <div>
+        <div class="text-2xl font-bold text-slate-900 dark:text-white">
+          {{ starredCount }}
+        </div>
+        <div class="text-sm text-slate-600 dark:text-slate-400">Starred</div>
+      </div>
+      <div>
+        <div class="text-2xl font-bold text-slate-900 dark:text-white">
+          {{ unstarredCount }}
+        </div>
+        <div class="text-sm text-slate-600 dark:text-slate-400">Unstarred</div>
+      </div>
+    </div>
+  </div>
+</div>
